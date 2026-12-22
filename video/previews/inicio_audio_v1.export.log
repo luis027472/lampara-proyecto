@@ -1,0 +1,8 @@
+index.html: 1920x1080, 1881 frames @ 30fps (62.7000s)
+frames 0..1880 written in 554.5s
+audio.wav written (12.04 MB) in 4.8s
+stems written: stem-music.wav, stem-sfx.wav in 13.4s
+voice: voice.wav over the score at -22 dB (ducked under the voice), loudness -14 LUFS -> audio.wav (the score alone: audio-score.wav)
+wrote /home/user/lampara-proyecto/piezas/inicio3d/renders/final.mp4
+wrote /home/user/lampara-proyecto/piezas/inicio3d/renders/share.mp4
+EXIT=0
