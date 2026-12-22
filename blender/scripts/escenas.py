@@ -6,7 +6,7 @@ import bpy
 
 import os as _os
 def RENDER():
-    if not _os.environ.get('NORENDER'): RENDER()
+    if not _os.environ.get('NORENDER'): bpy.ops.render.render(write_still=True)
 from mathutils import Vector
 HERE = os.path.dirname(os.path.abspath(__file__))
 src = open(os.path.join(HERE, 'pueblo3d.py')).read()
@@ -197,6 +197,8 @@ elif SCENE == 'pozo':
         ((0.0, -1.15, -5.1), (0.1, 0.6, -5.85), 16, None),    # 1 en el fondo, general
         ((0.95, -0.45, -5.97), (0.1, 0.55, -5.8), 32, 4.0),   # 2 la lámpara a su altura, él detrás
     ]
+    # POZO_SHOTS='[[loc, at, lens, fstop|null], ...]' reemplaza las cámaras; POZO_NOLAMP=1 oculta la lámpara en todas
+    if _os.environ.get('POZO_SHOTS'): SHOTS = [tuple(tuple(v) if isinstance(v, list) else v for v in s) for s in json.loads(_os.environ['POZO_SHOTS'])]
 
 camd = bpy.data.cameras.new('cam'); camd.sensor_fit = 'HORIZONTAL'; camd.sensor_width = 36
 cam = bpy.data.objects.new('cam', camd); sc.collection.objects.link(cam); sc.camera = cam
@@ -214,7 +216,7 @@ for i, (loc, at, lens, fs) in enumerate(SHOTS):
         for o in bpy.data.objects:
             if o.type == 'MESH': 
                 mn = o.active_material.name if o.active_material else ''
-                if o in HIDE0 or mn in ('lamparaT', 'tierra', 'tierra2', 'abolladura'): o.hide_render = (i == 0)
+                if o in HIDE0 or mn in ('lamparaT', 'tierra', 'tierra2', 'abolladura'): o.hide_render = (i == 0) or bool(_os.environ.get('POZO_NOLAMP'))
     sc.render.filepath = f'{OUT}/{SCENE}{i}.png'; RENDER()
 json.dump(info, open(f'{OUT}/{SCENE}_cams.json', 'w'))
 

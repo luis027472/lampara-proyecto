@@ -5,7 +5,7 @@ import bpy, math, sys, random, json
 
 import os as _os
 def RENDER():
-    if not _os.environ.get('NORENDER'): RENDER()
+    if not _os.environ.get('NORENDER'): bpy.ops.render.render(write_still=True)
 from mathutils import Vector
 argv = sys.argv[sys.argv.index('--') + 1:]
 OUT = argv[0]

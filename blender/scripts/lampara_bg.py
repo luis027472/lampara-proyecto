@@ -4,7 +4,7 @@ import bpy, math, sys, random
 
 import os as _os
 def RENDER():
-    if not _os.environ.get('NORENDER'): RENDER()
+    if not _os.environ.get('NORENDER'): bpy.ops.render.render(write_still=True)
 a = sys.argv[sys.argv.index('--') + 1:]
 SCENE, OUT, SAMPLES, SCALE = a[0], a[1], int(a[2]), int(a[3])
 bpy.ops.wm.read_factory_settings(use_empty=True)

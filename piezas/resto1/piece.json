@@ -1,0 +1,63 @@
+{
+  "name": "resto1",
+  "title": "¿Y si fueras el primer humano en frotar la lámpara mágica? — Bloque 2",
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "bpm": 120,
+    "duration": 61.8,
+    "frames": 1854
+  },
+  "storyFormat": "narrated story",
+  "style": "kinder-looktest",
+  "sfxMix": {
+    "gain": -11
+  },
+  "voice": {
+    "file": "voice/voice.wav",
+    "music": -12
+  },
+  "build": [
+    "src/head.html",
+    "words.js",
+    "kit/core.js",
+    "style",
+    "src/cut.js",
+    "src/lib.js",
+    "src/dlib.js",
+    "src/dbg.js",
+    "src/scenes_head.js",
+    "src/doom.js",
+    "src/doom2.js",
+    "src/strange.js",
+    "src/strange_bg.js",
+    "src/strange2.js",
+    "src/strange3.js",
+    "src/p2.js",
+    "src/lp_lib.js",
+    "src/animals.js",
+    "src/expr.js",
+    "src/integ.js",
+    "src/cams.js",
+    "src/resto.js",
+    "src/scenes_tail.js",
+    "src/bridges.js",
+    "src/vivo.js",
+    "kit/morph.js",
+    "kit/board.js",
+    "kit/score-head.js",
+    "src/score.js",
+    "kit/score-tail.js"
+  ],
+  "review": {
+    "safe": {
+      "top": 40,
+      "bottom": 40,
+      "right": 40
+    },
+    "refs": {}
+  },
+  "duration": 61.8,
+  "frames": 1854
+}
