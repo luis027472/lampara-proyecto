@@ -73,9 +73,10 @@ shot(12.0, plate(5), [1.0, 960, 540], [1.08, 960, 600], (t) => {
 // 6. sobre tu casa: el genio de humo dorado
 shot(14.3, plate(6), [1.0, 960, 540], [1.06, 960, 500], (t) => {
   pile(6, t, 4); rain3d(6, t, 0.4, 2.0);
-  const G = proj(6, [0.6, 31, 2.6]); const k = popK(t, 15.9, 0.9);
+  const G = proj(6, [0.6, 31, 2.6]); const k = popK(t, 15.9, 0.9); G[1] += Math.sin(t * 1.6) * 14;
+  if (t > 15.4 && t < 17.6) { const a = clamp((t - 15.4) / 0.5) * (1 - clamp((t - 16.8) / 0.8)); smoke(G[0], G[1] - 0.6 * G[3], 7, t, a * 0.8); sparkle(G[0], G[1] - 2.2 * G[3], clamp((t - 15.9) / 0.7)); }
   if (k > 0) { ctx.save(); ctx.globalAlpha = 0.35 * k; const g = ctx.createRadialGradient(G[0], G[1] - 300, 40, G[0], G[1] - 300, 700); g.addColorStop(0, '#ffe9a0'); g.addColorStop(1, 'rgba(255,200,80,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, 1920, 1080); ctx.restore();
-    genio(G[0], G[1], G[3] / 120 * k, { ex: t > 20.6 ? 'feliz' : t > 19.0 ? 'sorprendido' : 'neutral', la: 'open', ra: 'open' }, t); }
+    genio(G[0], G[1], G[3] / 120 * k, { ex: t > 20.6 ? 'feliz' : t > 19.0 ? 'sorprendido' : 'neutral', la: btw(t, 17.4, 18.6) ? 'up' : 'open', ra: btw(t, 19.0, 20.4) ? 'shrug' : btw(t, 17.4, 18.6) ? 'up' : 'open', tilt: Math.sin(t * 1.1) * 0.06 }, t); }
   if (0) who(6, TU, { back: t > 16.1 ? 1 : 0, turn: 0.1, ex: t > 19.2 ? 'boquiabierto' : t > 16.1 ? 'asombro' : 'susto', la: [0.6, 0.3], ra: [0.6, 0.3], tilt: -0.1 }, t, -1.6, 27.0, 1.6);
 });
 
@@ -87,15 +88,15 @@ function puff(x, y, t, t0, r = 60) { const v = t - t0; if (v < 0 || v > 0.6) ret
 shot(21.6, plate(8), [1.0, 960, 540], [1.08, 960, 500], (t) => {
   pile(8, t, 6); rain3d(8, t, 0.3, 2.0);
   const G = proj(8, [0.6, 31, 2.2]);
-  genio(G[0], G[1] + 120, G[3] / 230, { ex: t > 22.8 ? 'feliz' : 'neutral', talk: btw(t, 21.7, 22.5), la: 'open', ra: 'shrug', tilt: 0.12 * Math.sin(t * 2) }, t); });
+  genio(G[0], G[1] + 120 + Math.sin(t * 1.6) * 12, G[3] / 230, { ex: t > 22.8 ? 'feliz' : 'neutral', talk: btw(t, 21.7, 22.5), la: 'open', ra: 'shrug', tilt: 0.12 * Math.sin(t * 2) }, t); });
 // 8. no sabes qué contestar — tú de frente
 shot(24.0, plate(9), [1.0, 960, 540], [1.06, 960, 530], (t) => {
   pile(9, t, 6); rain3d(9, t, 0.25, 2.0);
-  who(9, TU, { turn: 0.15, ex: t < 25.0 ? 'asombro' : 'confundido', la: [0.5 + 0.3 * btw(t, 24.8, 25.9), 0.5], ra: [t > 24.8 ? 1.4 : 0.4, t > 24.8 ? 2.2 : 0.4], tilt: -0.06 }, t, -0.7, 29.0, 1.6, 0.88, 0.42); });
+  who(9, TU, { turn: 0.15, ex: t < 25.0 ? 'asombro' : 'confundido', la: [0.5 + 0.3 * btw(t, 24.8, 25.9), 0.5], ra: [t > 24.8 ? 1.4 : 0.4, t > 24.8 ? 2.2 : 0.4], tilt: -0.06 + Math.sin(t * 2.4) * 0.05 * btw(t, 24.1, 24.8) }, t, -0.7, 29.0, 1.6, 0.88, 0.42); });
 // 9. "Porque esto lo pediste tú." — el genio te señala
 shot(25.9, plate(6), [1.0, 960, 540], [1.12, 900, 560], (t) => {
   pile(6, t, 6); rain3d(6, t, 0.4, 2.0);
-  const G = proj(6, [0.6, 31, 2.6]); genio(G[0], G[1], G[3] / 120, { ex: 'burlon', la: 'open', ra: 'point', tilt: -0.1 }, t);
+  const G = proj(6, [0.6, 31, 2.6]); genio(G[0], G[1] + Math.sin(t * 1.6) * 14, G[3] / 120, { ex: 'burlon', la: btw(t, 26.9, 27.6) ? 'shrug' : 'open', ra: 'point', tilt: -0.1 + Math.sin(t * 1.3) * 0.05 }, t);
   if (0) who(6, TU, { turn: 0.0, ex: 'susto', la: [0.4, 0.3], ra: [0.4, 0.3] }, t, -1.2, 29.3, 1.6); });
 // 10. Hace 4.000 años — el mercado
 shot(27.8, plate(10), [1.15, 960, 520], [1.0, 960, 540], (t) => {
@@ -107,9 +108,10 @@ shot(27.8, plate(10), [1.15, 960, 520], [1.0, 960, 540], (t) => {
 // 11. sin cuentos de genios, ni lámparas, ni deseos, ni reglas
 shot(31.1, plate(11), [1.0, 960, 540], [1.06, 960, 540], (t) => {
   const P = [[MERCADER, -3.0, 4.0, 'hablando', 0.4], [MUJER, -1.2, 5.0, 'feliz', 0.2], [PASTOR, 1.3, 3.3, 'pensativo', -0.4], [ESPOSA, 2.5, 1.0, 'hablando', -0.5], [NINO, 0.2, 7.5, 'risa', 0.3]];
-  P.forEach(([C, x, y, ex, r], k) => who(11, C, { ex, turn: r, talk: ex === 'hablando', la: [0.5, 0.6], ra: [0.5 + (k % 2), 0.8] }, t, x, y, k === 4 ? 1.25 : 1.6));
+  const focus = t < 33.6 ? -0.5 : t < 34.6 ? 0 : 0.5, react = [33.2, 34.2, 35.2].some((x) => btw(t, x, x + 0.35));
+  P.forEach(([C, x, y, ex, r], k) => { const lookT = t > 32.4 ? clamp(focus - x * 0.12, -0.7, 0.7) : r; who(11, C, { ex: react && k !== 1 ? 'sorprendido' : ex, turn: lerp(r, lookT, clamp((t - 32.4) / 0.4)), talk: ex === 'hablando' && !react, la: [0.5, 0.6], ra: react ? [1.6, 1.2] : [0.5 + (k % 2), 0.8], tilt: react ? -0.05 : 0 }, t, x, y, k === 4 ? 1.25 : 1.6); });
   const items = [[32.6, 520, (k) => lampara(0, 30, 0.9 * k, { glow: 0 }, t)], [33.6, 960, (k) => kdText('★', 0, 50, 170 * k, '#ffcc33', { stroke: '#2a2030', sw: 10 })], [34.6, 1400, (k) => card(0, 0, 220, 150, k, () => kdText('REGLAS', 0, 18, 44, '#2a2030', { stroke: '#fff', sw: 0 }))]];
-  for (const [t1, x, f] of items) { const k = popK(t, t1, 0.4); if (k <= 0) continue; ctx.save(); ctx.translate(x, 300); ctx.beginPath(); ctx.arc(0, 0, 140 * k, 0, Math.PI * 2); ctx.fillStyle = 'rgba(255,246,216,0.9)'; ctx.fill(); ctx.lineWidth = 8; ctx.strokeStyle = '#2a2030'; ctx.stroke(); f(k); ctx.restore(); cross(x + 95, 395, 0.45, popK(t, t1 + 0.6, 0.3)); } });
+  for (const [t1, x, f] of items) { const k = popK(t, t1, 0.4); if (k <= 0) continue; ctx.save(); ctx.translate(x, 300 - (1 - clamp((t - t1) / 0.4)) * 60); ctx.beginPath(); ctx.arc(0, 0, 140 * k, 0, Math.PI * 2); ctx.fillStyle = 'rgba(255,246,216,0.9)'; ctx.fill(); ctx.lineWidth = 8; ctx.strokeStyle = '#2a2030'; ctx.stroke(); f(k); ctx.restore(); const [ck, cy] = dropK(t, t1 + 0.6, 0.3); if (t > t1 + 0.6) cross(x + 95, 395 + cy, 0.45, ck); } });
 // 12. tú eres un cargador del mercado (el saco en brazos)
 const CARRY = { la: [0.35, -1.25], ra: [0.35, -1.25] };
 function carrySack(i, t, x, y, k = 1, ex = 'cansado', turn = 0.3) {
@@ -135,19 +137,20 @@ shot(40.8, plate(13), [1.0, 960, 540], [1.08, 960, 560], (t) => {
   grip(TU, () => {}, [-1]); });
 // 15. tu casa: una sola habitación, con Nura
 shot(42.9, plate(14), [1.0, 960, 540], [1.08, 960, 560], (t) => {
-  who(14, TU, { turn: 0.4, ex: 'cansado', la: [0.4, 0.3], ra: [0.4, 0.3], bend: 0.05 }, t, -0.7, 0.4);
-  who(14, NURA, { turn: -0.4, ex: t > 44.0 ? 'burlon' : 'feliz', talk: btw(t, 43.3, 44.5), la: [0.5, 0.6], ra: [1.8, 0.6] }, t, 0.9, 0.9, 1.5); });
+  who(14, TU, { turn: 0.4, ex: 'cansado', la: [0.4, 0.3], ra: [0.4, 0.3], bend: 0.05, tilt: Math.sin(t * 2.2) * 0.04 }, t, -0.7, 0.4);
+  who(14, NURA, { turn: -0.4, ex: t > 44.0 ? 'burlon' : 'feliz', talk: btw(t, 43.3, 44.5) || btw(t, 44.9, 45.7), la: [0.5 + 0.5 * btw(t, 44.9, 45.7) * Math.abs(Math.sin(t * 3)), 0.6], ra: [1.4 + Math.sin(t * 3.4) * 0.4, 0.6 + Math.sin(t * 2.7) * 0.3], tilt: Math.sin(t * 1.9) * 0.05 }, t, 0.9, 0.9, 1.5); });
 // 16. una cabra que no da leche
 shot(46.0, plate(15), [1.0, 960, 540], [1.1, 1000, 560], (t) => {
-  const G = proj(15, [1.6, 1.4, 0]); goat(G[0], G[1], G[3] / 300, t, { flip: -1 });
+  const G = proj(15, [1.6, 1.4, 0]); goat(G[0], G[1], G[3] / 300, t, { flip: -1, chew: 1 });
   const B = proj(15, [0.7, 0.55, 0]); ctx.save(); ctx.translate(B[0], B[1]); ctx.scale(B[3] / 500, B[3] / 500); bucket(0, 0, 0); ctx.restore();
-  if (t > 48.6) { const k = popK(t, 48.6, 0.3); cross(B[0], B[1] - 0.25 * B[3], B[3] / 400, k); } });
+  if (t > 48.6) { const [k, cy] = dropK(t, 48.6, 0.3); cross(B[0], B[1] - 0.25 * B[3] + cy, B[3] / 400, k); } });
 // 17. el Jeque te manda a limpiar un pozo seco
 shot(49.7, plate(7), [1.0, 960, 540], [1.08, 900, 540], (t) => {
-  who(7, GUARDIA, { turn: 0.3, ex: 'serio', la: [0.3, 0.3], ra: [0.3, 0.3] }, t, -3.7, 15.2);
-  who(7, GUARDIA, { turn: 0.3, ex: 'serio', la: [0.3, 0.3], ra: [0.3, 0.3] }, t, -1.6, 17.6);
+  const gl = clamp((t - 51.3) / 0.4) * (1 - clamp((t - 53.0) / 0.3));
+  who(7, GUARDIA, { turn: 0.3 + 0.3 * gl, ex: 'serio', la: [0.3, 0.3], ra: [0.3, 0.3], tilt: 0.05 * gl }, t, -3.7, 15.2);
+  who(7, GUARDIA, { turn: 0.3 - 0.8 * gl, ex: 'serio', la: [0.3, 0.3], ra: [0.3, 0.3], tilt: -0.05 * gl }, t, -1.6, 17.6);
   who(7, JEQUE, { turn: 0.5, ex: 'serio', talk: btw(t, 51.4, 52.8), la: [0.4, 0.3], ra: t > 51.6 ? [1.7, 0.2] : [0.4, 0.3] }, t, -2.6, 16.4);
-  who(7, TU, { turn: -0.6, ex: t > 52.3 ? 'triste' : 'serio', la: [0.4, 0.3], ra: [0.4, 0.3] }, t, -0.6, 17.6); });
+  who(7, TU, { turn: -0.6, ex: t > 52.3 ? 'triste' : 'serio', la: [0.4, 0.3], ra: [0.4, 0.3], tilt: t > 52.3 ? 0.08 * clamp((t - 52.3) / 0.4) : Math.sin(t * 2) * 0.03 }, t, -0.6, 17.6); });
 // 18. la soga baja hasta el fondo del pozo
 shot(53.4, plate(16), [1.0, 960, 540], [1.2, 960, 540], (t) => {
   const B = proj(16, [0, 0, -6.0]), L = EZ.io(span(t, 53.4, 54.2)), sw = Math.sin(t * 3) * 6;
@@ -157,13 +160,13 @@ shot(53.4, plate(16), [1.0, 960, 540], [1.2, 960, 540], (t) => {
   ctx.beginPath(); ctx.arc(ex, ey, 14, 0, Math.PI * 2); ctx.fillStyle = '#d4ad6c'; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = P2.ink; ctx.stroke(); ctx.restore(); });
 // 19. cavas con la pala en las manos; la lámpara está tapada hasta que la pala golpea
 shot(54.5, plate(17), [1.0, 960, 560], [1.08, 920, 600], (t) => {
-  const hit = t > 57.0; const dig = hit ? 0 : Math.max(0, Math.sin((t - 54.5) * 4.4));
+  const hit = t > 57.0; const sg = Math.sin((t - 54.5) * 4.4); let dig = hit ? 0 : Math.max(0, sg), lift = hit ? 0 : Math.max(0, -sg); if (!hit && t > 56.6) { const v = (t - 56.6) / 0.4; dig = v < 0.6 ? 0 : EZ.i2((v - 0.6) / 0.4); lift = v < 0.6 ? EZ.o2(v / 0.6) : 1 - (v - 0.6) / 0.4; }
   const Lp = proj(17, [0.25, 0.35, -6.0]);
   if (!hit || t < 57.4) { const k = hit ? 1 - span(t, 57.0, 57.4) : 1; ctx.save(); ctx.fillStyle = '#e8d3a2'; ctx.strokeStyle = 'rgba(160,120,70,0.5)'; ctx.lineWidth = 3; const g = ctx.createRadialGradient(Lp[0] - 0.1 * Lp[3], Lp[1] - 0.15 * Lp[3], 5, Lp[0], Lp[1], 0.6 * Lp[3]); g.addColorStop(0, '#f4e2b8'); g.addColorStop(1, '#d9bf8a'); ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(Lp[0], Lp[1] - 0.05 * Lp[3] * k, 0.5 * Lp[3] * k, 0.3 * Lp[3] * k, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore(); }
   if (hit) puff(Lp[0], Lp[1], t, 57.0, 0.3 * Lp[3]);
-  const st = { turn: 0.45, ex: hit ? 'susto' : 'cansado', la: [0.35 + dig * 0.25, 0.5 - dig * 0.2], ra: [-(0.2 + dig * 0.25), -(0.75 - dig * 0.2)], bend: 0.12 + dig * 0.08, knee: 0.2 };
+  const st = { turn: hit ? 0.65 : 0.45, ex: hit ? 'susto' : 'cansado', la: [0.35 + dig * 0.25 - lift * 0.15, 0.5 - dig * 0.2 + lift * 0.15], ra: [-(0.2 + dig * 0.25 - lift * 0.15), -(0.75 - dig * 0.2 + lift * 0.1)], bend: 0.12 + dig * 0.08 - lift * 0.05, knee: 0.2, tilt: hit ? 0.1 * clamp((t - 57.1) / 0.3) : 0 };
   who(17, TU, st, t, -0.45, 1.2, 1.6, 0.72, -6.08);
-  if (!hit) grip(TU, (L, R) => { const [U, D] = L[1] < R[1] ? [L, R] : [R, L]; const a = -(0.55 + 0.35 * dig); ctx.save(); ctx.translate(U[0], U[1]); ctx.rotate(a); ctx.scale(U[2] * 0.95, U[2] * 0.95); shovel(0, 95, 0); ctx.restore(); });
+  if (!hit) grip(TU, (L, R) => { const [U, D] = L[1] < R[1] ? [L, R] : [R, L]; const a = -(0.55 + 0.35 * dig - 0.3 * lift); ctx.save(); ctx.translate(U[0], U[1]); ctx.rotate(a); ctx.scale(U[2] * 0.95, U[2] * 0.95); shovel(0, 95, 0); ctx.restore(); });
   else { const P = proj(17, [-0.1, 0.9, -6.05]); ctx.save(); ctx.translate(P[0], P[1]); ctx.scale(P[3] / 380, P[3] / 380); shovel(0, 0, -1.1); ctx.restore();
     flash(t, 57.0); sparkle(Lp[0], Lp[1] - 20, clamp((t - 57.0) / 0.6)); kdText('¡CLANK!', Lp[0] + 360, Lp[1] - 180, 90, '#ffcc33', { stroke: '#2a2030', sw: 12 }); } });
 // 20. es una lámpara: vieja, abollada, cubierta de tierra (sin brillos)

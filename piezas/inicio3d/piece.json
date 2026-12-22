@@ -10,7 +10,7 @@
     "frames": 1881
   },
   "storyFormat": "narrated story",
-  "style": "kinder",
+  "style": "kinder-looktest",
   "sfxMix": {
     "gain": -11
   },
@@ -43,6 +43,7 @@
     "src/inicio.js",
     "src/scenes_tail.js",
     "src/bridges.js",
+    "src/vivo.js",
     "kit/morph.js",
     "kit/board.js",
     "kit/score-head.js",

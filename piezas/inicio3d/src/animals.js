@@ -64,12 +64,13 @@ function goat(x, y, s, t, o = {}) {
   ctx.save(); ctx.beginPath(); ctx.ellipse(0, -100, 82, 46, 0, 0, Math.PI * 2); ctx.clip(); ctx.fillStyle = P; for (const [px, py, r] of [[-35, -125, 26], [25, -80, 20], [50, -125, 14]]) { ctx.beginPath(); ctx.ellipse(px, py, r, r * 0.75, 0.3, 0, Math.PI * 2); ctx.fill(); } ctx.restore();
   ctx.beginPath(); ctx.ellipse(0, -100, 82, 46, 0, 0, Math.PI * 2); ctx.lineWidth = P2.lw ?? 6; ctx.strokeStyle = P2.ink; ctx.stroke();
   _leg(-55, -65, 70, 0, 0, 16, W, HO); _leg(30, -65, 70, 0, 0, 16, W, HO);
-  ctx.save(); ctx.translate(78, -140 + Math.sin(t * 2) * 3); ctx.rotate(Math.sin(t * 1.5) * 0.06);
+  ctx.save(); ctx.translate(78, -140 + Math.sin(t * 2) * 3); ctx.rotate(Math.sin(t * 1.5) * 0.06 + (o.chew ? Math.sin(t * 7) * 0.02 : 0));
   ctx.lineCap = 'round'; for (const sd of [-1, 1]) { ctx.beginPath(); ctx.moveTo(-6 + sd * 10, -30); ctx.quadraticCurveTo(-30 + sd * 6, -70, -50 + sd * 4, -50); ctx.lineWidth = 15; ctx.strokeStyle = P2.ink; ctx.stroke(); ctx.lineWidth = 9; ctx.strokeStyle = '#a89070'; ctx.stroke(); }
+  if (o.chew) { ctx.save(); ctx.translate(-26, -18); ctx.rotate(-0.9 + Math.sin(t * 2.3) * 0.12 + (((t * 0.8) % 2.6) < 0.18 ? 0.35 : 0)); p2Shaded(() => { ctx.beginPath(); ctx.ellipse(-22, 0, 24, 9, 0, 0, Math.PI * 2); }, '#f7f3ea', '#d9d0bf', 2, 2); ctx.restore(); }
   p2Shaded(() => { ctx.beginPath(); ctx.ellipse(-38, -14, 24, 10, -0.5, 0, Math.PI * 2); }, W, D, 2, 2);
   p2Shaded(() => { ctx.beginPath(); ctx.moveTo(-30, -20); ctx.bezierCurveTo(-30, -50, 30, -50, 40, -10); ctx.bezierCurveTo(48, 20, 30, 34, 14, 34); ctx.bezierCurveTo(-10, 34, -30, 10, -30, -20); ctx.closePath(); }, W, D, 4, 4);
   ctx.beginPath(); ctx.moveTo(10, 32); ctx.lineTo(4, 62); ctx.lineTo(20, 34); ctx.closePath(); ctx.fillStyle = '#d9d0bf'; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = P2.ink; ctx.stroke();
   ctx.beginPath(); ctx.ellipse(36, 8, 4, 3, 0, 0, Math.PI * 2); ctx.fillStyle = P2.ink; ctx.fill();
-  ctx.beginPath(); ctx.moveTo(20, 22); ctx.quadraticCurveTo(30, 28, 40, 20); ctx.lineWidth = 3.5; ctx.stroke();
+  { const ch = o.chew ? Math.abs(Math.sin(t * 7)) * 5 : 0; ctx.beginPath(); ctx.moveTo(20, 22 + ch * 0.4); ctx.quadraticCurveTo(30, 28 + ch, 40, 20 + ch * 0.4); ctx.lineWidth = 3.5; ctx.stroke(); }
   _eye(4, -10, 14, t, 3, 0.35);
   ctx.restore(); ctx.restore(); }
