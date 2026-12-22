@@ -1,0 +1,41 @@
+// ===================== Dormir de pie un año — escenas (primera mitad: 0–307 s) =====================
+const PZ2 = { ...PZ, cross: { la: [0.75, -2.3], ra: [0.65, -2.45] }, hands: { la: [0.75, -1.5], ra: [0.75, -1.5] }, pointL: { la: [1.5, 0.05], ra: [0.18, 0.1] }, pointR: { la: [0.18, 0.1], ra: [1.5, 0.05] },
+  wag: { la: [0.7, -2.2], ra: [2.5, 0.5] }, give: { la: [0.18, 0.1], ra: [1.35, -0.3] }, holdUp: { la: [0.18, 0.1], ra: [2.2, -0.6] }, shrug: { la: [1.1, 1.2], ra: [1.1, 1.2] },
+  hold2: { la: [0.75, -1.0], ra: [0.75, -1.0] }, phone: { la: [0.18, 0.1], ra: [0.9, -1.9] }, head: { la: [2.6, -1.9], ra: [2.6, -1.9] }, rub: { la: [0.4, -0.6], ra: [0.4, -0.6] }, limp: { la: [0.05, 0.0], ra: [0.05, 0.0] } };
+const FL = 925;
+const DL = (id) => { const d = DLG.find((x) => x.id === id); return d ? [d.s, d.e] : [-9, -9]; };
+const tk = (t, ...ids) => ids.reduce((m, id) => Math.max(m, talkW(t, ...DL(id))), 0);
+const DLG_TXT = { 1: '¿Ese chico… está durmiendo?', 2: 'Leo… ¿qué haces ahí?', 3: 'Eso no es dormir. Eso es… preocupante.', 4: 'Durmiendo, mamá.', 5: '¡Eres el mejor hermano del mundo!', 6: 'No lo hice a propósito, Tomi.', 7: 'Igual cuenta.',
+  8: '¡Ey, Poste! ¿Me firmas la mochila?', 9: 'Me llamo Leo.', 10: 'Sí, sí… pero ¿me la firmas o no?', 11: 'El problema con los guardias es la silla. Se sientan… y se acabó.', 12: 'Yo no necesito silla.', 13: 'Eso dicen todos.', 14: 'No. Yo de verdad no la necesito.', 15: 'Eres el guardia perfecto. Ni siquiera parpadeas.',
+  16: 'Tus piernas están trabajando de más. Tu corazón también.', 17: 'Pero duermo todas las noches.', 18: 'Duermes… pero no sueñas. Llevas meses sin soñar.', 19: '¿Y eso es malo?', 20: 'Mientras sueñas, el cerebro ordena todo lo que viviste durante el día. Guarda lo importante. Tira lo que sobra.', 21: '¿Y si no sueño?', 22: 'Entonces todo se queda tirado ahí adentro. Como un cuarto que nadie limpia.',
+  23: 'Leo… ¿por qué no te sientas con nosotros?', 24: 'Si me siento, no me duermo, Tomi.', 25: 'Pero no tienes que dormirte. Solo quédate.', 26: 'Leo, eres el único ser humano que ha dormido de pie durante ocho meses seguidos. Si llegas a la noche 365 sin acostarte ni una vez… es récord mundial.', 27: '¿Y qué gano?', 28: 'Un millón de dólares.',
+  29: 'Leo, ¿estás bien? Te vemos moverte.', 30: 'Estoy bien. Solo… cansado.', 31: 'Aguanta. Treinta y cinco minutos más y eres millonario.', 32: '¡Ayuda… me caí… no me puedo levantar!', 33: 'Leo, no salgas del cuarto. Ya avisamos a alguien.', 34: '¿A quién avisaron?', 35: 'Estamos en eso. Pero si te mueves de la marca, pierdes todo.',
+  36: 'Leo… sabía que ibas a venir.', 37: 'Hijo… perdiste tu récord por mí.', 38: 'No, Doña Rosa. Gané algo mejor.', 39: 'Por fin te acostaste, Leo. Llevamos un año tratando de hablar contigo.' };
+const sleepy = (extra = {}) => ({ ...SLEEP, ...extra });
+function clock(x, y, r, t, spin = 0, label) { cuBall(x, y, r, '#ffffff'); for (let i = 0; i < 12; i++) { const a = i * 0.5236; kdLine([[x + Math.cos(a) * r * 0.78, y + Math.sin(a) * r * 0.78], [x + Math.cos(a) * r * 0.9, y + Math.sin(a) * r * 0.9]], 4, '#3a3f5c'); }
+  const h = -Math.PI / 2 + spin * 0.5236 / 12 * 12 * 0.0833 * 12, m = -Math.PI / 2 + spin * TAU; kdLine([[x, y], [x + Math.cos(h) * r * 0.45, y + Math.sin(h) * r * 0.45]], 9, '#3a3f5c'); kdLine([[x, y], [x + Math.cos(m) * r * 0.7, y + Math.sin(m) * r * 0.7]], 6, '#ef5b4c'); kdCirc(x, y, 8, '#3a3f5c'); if (label) kdText(label, x, y + r + 50, 44, '#3a3f5c', { stroke: '#fff', sw: 8 }); }
+function heart(x, y, s, t, fast) { const b = 1 + Math.max(0, Math.sin(t * (fast ? 16 : 6))) * 0.18; kdText('❤', x, y, 110 * s * b, '#ef5b4c'); }
+function lock(x, y, k) { if (k <= 0) return; ctx.save(); ctx.translate(x, y); ctx.scale(k, k); ctx.beginPath(); ctx.arc(0, -16, 15, Math.PI, 0); ctx.lineWidth = 7; ctx.strokeStyle = '#3a3f5c'; ctx.stroke(); cuBox(-22, -18, 44, 34, 8, '#ffd23f'); kdCirc(0, -2, 5, '#3a3f5c'); ctx.restore(); }
+function dream(x, y, w, h, k, fn) { if (k <= 0) return; ctx.save(); ctx.translate(x, y); ctx.scale(k, k); cuBall(-w * 0.3, h * 0.75, 14, '#ffffff'); cuBall(-w * 0.38, h * 0.95, 8, '#ffffff'); for (let i = 0; i < 8; i++) { const a = i * 0.785; cuBall(Math.cos(a) * w * 0.42, Math.sin(a) * h * 0.4, h * 0.32, '#ffffff'); } cuBox(-w * 0.42, -h * 0.4, w * 0.84, h * 0.8, h * 0.35, '#ffffff'); ctx.save(); ctx.beginPath(); ctx.roundRect(-w * 0.4, -h * 0.38, w * 0.8, h * 0.76, h * 0.3); ctx.clip(); fn(); ctx.restore(); ctx.restore(); }
+function bigX(x, y, k, s = 1) { if (k <= 0) return; kdText('✕', x, y, 200 * s * k, '#ef5b4c', { stroke: '#fff', sw: 12 }); }
+function flash(t, t0) { const u = (t - t0) / 0.25; if (u < 0 || u > 1) return; DEFER.push(() => { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = (1 - u) * 0.6; ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H); ctx.restore(); }); }
+const VT = (t, t0) => tag('VENTAJA', 960, 150, popK(t, t0), '#4fbf6a');
+const DV = (t, t0) => tag('DESVENTAJA', 960, 150, popK(t, t0), '#ef5b4c');
+const kids3 = [C_COMP, C_KID2, C_KID3];
+
+// ===================== second half helpers =====================
+const C_DOG = { col: '#d9a066' };
+function pDog(x, y, s = 1, sl = 0, t = 0) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); const c = '#d9a066', d = '#b07a40'; cuCast(0, 6, 90, 0.2);
+  cuBox(-80, -70, 150, 70, 34, c); cuLimb([[70, -50], [100, -80 + Math.sin(t * 6) * (sl ? 0 : 8)]], 12, c); cuBall(-80, -86, 46, c); cuBox(-128, -120, 30, 60, 14, d); cuBox(-56, -124, 30, 60, 14, d); cuBall(-108, -72, 12, CU.ink);
+  if (sl) { kdLine([[-104, -96], [-88, -96]], 5, CU.ink); kdLine([[-74, -96], [-58, -96]], 5, CU.ink); } else { kdCirc(-96, -96, 6, CU.ink); kdCirc(-66, -96, 6, CU.ink); } ctx.restore(); }
+function tvInset(x, y, k, t, ids, mood = 'smile') { if (k <= 0) return; ctx.save(); ctx.translate(x, y); ctx.scale(k, k); cuBox(-250, -175, 500, 350, 24, '#2a2f3a'); ctx.save(); ctx.beginPath(); ctx.roundRect(-230, -155, 460, 310, 14); ctx.clip(); ctx.translate(-230, -155); ctx.scale(460 / 1920, 310 / 1080);
+  bgStudio(t); cuChar(960, 1000, 1.6, { ...PZ2.idle, mood, ra: [0.9, -1.9], hold: { r: HOLD.mic }, talk: tk(t, ...ids) }, C_PRES, t); ctx.restore();
+  if (Math.sin(t * 5) > 0) kdCirc(-196, -126, 10, '#ff3b3b'); kdText('EN VIVO', -120, -124, 26, '#fff'); ctx.restore(); }
+function redMark(x, y, k = 1) { if (k <= 0) return; ctx.save(); ctx.globalAlpha = k; ctx.beginPath(); ctx.ellipse(x, y, 150, 34, 0, 0, TAU); ctx.lineWidth = 12; ctx.strokeStyle = '#ef3b3b'; ctx.stroke(); kdLine([[x - 60, y - 14], [x + 60, y + 14]], 12, '#ef3b3b'); kdLine([[x + 60, y - 14], [x - 60, y + 14]], 12, '#ef3b3b'); ctx.restore(); }
+function money(x, y, k) { if (k <= 0) return; ctx.save(); ctx.translate(x, y); ctx.scale(k, k); for (let i = 0; i < 4; i++) { cuBox(-110 + i * 8, -60 - i * 16, 220, 110, 10, '#6ac46a'); kdCirc(i * 8, -5 - i * 16, 30, '#4aa84f'); kdText('$', i * 8, -3 - i * 16, 44, '#fff'); } ctx.restore(); }
+function house(x, y, k, col = '#f4c59a') { if (k <= 0) return; ctx.save(); ctx.translate(x, y); ctx.scale(k, k); cuBox(-170, -200, 340, 200, 8, col); kdPoly([[-200, -196], [0, -330], [200, -196]], '#d9714a', { line: CU.ink, w: 6 }); cuBox(-40, -110, 80, 110, 6, '#8a5a3c'); cuBox(-140, -160, 70, 60, 6, '#7fc4f2'); cuBox(70, -160, 70, 60, 6, '#7fc4f2'); ctx.restore(); }
+function rosaLie(x, y, s, mood, t) { lying(x, y, s, { la: [0.6, -0.4], ra: [0.3, 0.2], mood, look: [0, -1] }, C_ROSA, t); }
+function shake(t, t0, d = 0.5, a = 14) { const u = (t - t0) / d; if (u < 0 || u > 1) return; ctx.translate(Math.sin(t * 70) * a * (1 - u), Math.cos(t * 60) * a * 0.6 * (1 - u)); }
+function choice(x, y, txt, col, k) { tag(txt, x, y, k, col, 46); }
+function likeSub(t, t0) { const k = popK(t, t0, 0.45); if (k <= 0) return; ctx.save(); ctx.translate(960, 220); ctx.scale(k, k); cuBox(-450, -70, 330, 140, 30, '#4f8fe0'); ctx.save(); ctx.translate(-380, 0); cuBox(-22, -8, 44, 46, 8, '#fff'); cuBox(-10, -44, 26, 44, 10, '#fff'); ctx.restore(); kdText('LIKE', -230, 6, 54, '#fff');
+  const pr = t > t0 + 1.5; cuBox(-80, -70, 530, 140, 30, pr ? '#8a8f9c' : '#ef3b3b'); kdText(pr ? 'SUSCRITO ✓' : 'SUSCRÍBETE', 185, 6, 54, '#fff'); ctx.restore(); }

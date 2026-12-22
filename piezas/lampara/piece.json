@@ -1,0 +1,58 @@
+{
+  "name": "lampara",
+  "title": "\u00bfY si fueras el primer humano en frotar la l\u00e1mpara m\u00e1gica?",
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "bpm": 120,
+    "duration": 491.42,
+    "frames": 14743
+  },
+  "storyFormat": "narrated story",
+  "style": "kinder",
+  "voice": {
+    "file": "voice/voice.wav",
+    "music": -22
+  },
+  "build": [
+    "src/head.html",
+    "words.js",
+    "kit/core.js",
+    "style",
+    "src/cut.js",
+    "src/lib.js",
+    "src/dlib.js",
+    "src/dbg.js",
+    "src/scenes_head.js",
+    "src/doom.js",
+    "src/doom2.js",
+    "src/strange.js",
+    "src/strange_bg.js",
+    "src/strange2.js",
+    "src/strange3.js",
+    "src/p2.js",
+    "src/lp_lib.js",
+    "src/lp_shots1.js",
+    "src/lp_shots2.js",
+    "src/lp_shots3.js",
+    "src/scenes_tail.js",
+    "src/bridges.js",
+    "kit/morph.js",
+    "src/slide.js",
+    "kit/board.js",
+    "kit/score-head.js",
+    "src/score.js",
+    "kit/score-tail.js"
+  ],
+  "review": {
+    "safe": {
+      "top": 40,
+      "bottom": 40,
+      "right": 40
+    },
+    "refs": {}
+  },
+  "duration": 491.42,
+  "frames": 14743
+}
