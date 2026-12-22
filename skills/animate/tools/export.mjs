@@ -137,6 +137,13 @@ if (!flag('no-audio')) {
     for (const [name, data] of Object.entries(stems)) fs.writeFileSync(path.join(RENDERS, `stem-${name}.wav`), Buffer.from(data, 'base64'));
     console.log(`stems written: ${Object.keys(stems).map((n) => `stem-${n}.wav`).join(', ')} in ${((Date.now() - t0) / 1000).toFixed(1)}s`);
   }
+  // piece.json "sfxMix": { "gain": dB } — the score's music is normalised on its own (as if it had no sfx),
+  // and the sfx stem is mixed beside it at "gain" dB, outside the music level and the voice ducking.
+  if (PIECE_JSON.sfxMix && stems) {
+    const mus = await first.evaluate(async () => wavB64(await buildScore(48000, 'music')));
+    fs.writeFileSync(path.join(RENDERS, 'stem-music-solo.wav'), Buffer.from(mus, 'base64'));
+    console.log('sfxMix: music normalised on its own -> stem-music-solo.wav');
+  }
   // the user's own track replaces the synthesized music: track window + the score's sfx stem, loudness-normalised
   const M = PIECE_JSON.music;
   if (M && M.file) {
@@ -155,12 +162,18 @@ if (!flag('no-audio')) {
   if (V && V.file) {
     const vo = path.resolve(ROOT, V.file), dur = meta.frames / meta.fps, mixIn = path.join(RENDERS, 'audio-score.wav');
     if (!fs.existsSync(vo)) { console.error('voice file not found:', vo, '(run tools/voice.mjs)'); process.exit(1); }
-    fs.copyFileSync(wavPath, mixIn);
-    const graph = `[1:a]aresample=48000,aformat=channel_layouts=stereo,volume=${V.gain ?? 0}dB,apad,asplit=2[v][k];` +
+    const SX = PIECE_JSON.sfxMix, solo = path.join(RENDERS, 'stem-music-solo.wav'), sfxStem = path.join(RENDERS, 'stem-sfx.wav');
+    const sep = SX && fs.existsSync(solo) && fs.existsSync(sfxStem);
+    fs.copyFileSync(sep ? solo : wavPath, mixIn);
+    const graph = sep ? `[1:a]aresample=48000,aformat=channel_layouts=stereo,volume=${V.gain ?? 0}dB,apad,asplit=2[v][k];` +
+      `[0:a]aresample=48000,aformat=channel_layouts=stereo,volume=${V.music ?? -14}dB[s];` +
+      `[s][k]sidechaincompress=threshold=0.02:ratio=4:attack=30:release=400[d];` +
+      `[2:a]aresample=48000,aformat=channel_layouts=stereo,volume=${SX.gain ?? -12}dB[x];` +
+      `[d][v][x]amix=inputs=3:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=11[o]` : `[1:a]aresample=48000,aformat=channel_layouts=stereo,volume=${V.gain ?? 0}dB,apad,asplit=2[v][k];` +
       `[0:a]aresample=48000,aformat=channel_layouts=stereo,volume=${V.music ?? -14}dB[s];` +
       `[s][k]sidechaincompress=threshold=0.02:ratio=4:attack=30:release=400[d];` +
       `[d][v]amix=inputs=2:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=11[o]`;
-    let r = spawnSync('ffmpeg', ['-y', '-hide_banner', '-loglevel', 'error', '-i', mixIn, '-i', vo, '-filter_complex', graph, '-map', '[o]', '-ar', '48000', '-t', String(dur), wavPath], { stdio: 'inherit' });
+    let r = spawnSync('ffmpeg', ['-y', '-hide_banner', '-loglevel', 'error', '-i', mixIn, '-i', vo, ...(sep ? ['-i', sfxStem] : []), '-filter_complex', graph, '-map', '[o]', '-ar', '48000', '-t', String(dur), wavPath], { stdio: 'inherit' });
     if (r.status !== 0) { console.error('voice mix failed'); process.exit(1); }
     r = spawnSync('ffmpeg', ['-y', '-hide_banner', '-loglevel', 'error', '-i', vo, '-af', 'apad', '-ar', '48000', '-ac', '2', '-t', String(dur), path.join(RENDERS, 'stem-voice.wav')], { stdio: 'inherit' });
     console.log(`voice: ${path.basename(vo)} over the score at ${V.music ?? -14} dB (ducked under the voice), loudness -14 LUFS -> audio.wav (the score alone: audio-score.wav)`);
