@@ -12,7 +12,7 @@
   "storyFormat": "narrated story",
   "style": "kinder",
   "sfxMix": {
-    "gain": -6
+    "gain": -11
   },
   "voice": {
     "file": "voice/voice.wav",
