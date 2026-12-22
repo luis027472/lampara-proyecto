@@ -13,7 +13,7 @@
   "style": "kinder",
   "voice": {
     "file": "voice/voice.wav",
-    "music": -22
+    "music": -12
   },
   "build": [
     "src/head.html",
