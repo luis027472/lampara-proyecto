@@ -218,6 +218,22 @@ sun = bpy.data.objects.new('sol', sun_d); sc.collection.objects.link(sun); sun.r
 fill_d = bpy.data.lights.new('rel', 'SUN'); fill_d.energy = 1.6; fill_d.color = (0.55, 0.65, 1.0); fill_d.use_shadow = False
 fill = bpy.data.objects.new('rel', fill_d); sc.collection.objects.link(fill); fill.rotation_euler = (math.radians(-50), 0, math.radians(150))
 
+# PUEBLO_NIGHT=1: noche (cielo azul oscuro, luna fría, luces cálidas en ventanas) y una azotea en primer plano
+if _os.environ.get('PUEBLO_NIGHT'):
+    skyn.sun_elevation = math.radians(-4); bg.inputs[1].default_value = 0.0
+    sk2 = nt.nodes.new('ShaderNodeRGB'); sk2.outputs[0].default_value = (0.035, 0.05, 0.13, 1); nt.links.new(sk2.outputs[0], bg.inputs[0]); bg.inputs[1].default_value = 1.0
+    sun_d.energy = 0.9; sun_d.color = (0.62, 0.72, 1.0); sun.rotation_euler = (math.radians(55), 0, math.radians(30)); fill_d.energy = 0.35
+    sc.view_settings.exposure = 0.3
+    TER = TEX('terraza', '#d8b48a', '#c49e74', scale=2.0); PAR = TEX('parapeto', '#e6c49a', '#cfa880', scale=2.0)
+    box(0.0, 6.0, 1.6, 4.6, 6.0, 3.2, TER, bv=0.05)                    # azotea (techo plano a 3.2 m) en x -2.3..2.3, y 3..9
+    box(0.0, 8.9, 3.45, 4.6, 0.22, 0.5, PAR, bv=0.03)                  # parapeto del fondo
+    box(2.2, 6.0, 3.45, 0.22, 6.0, 0.5, PAR, bv=0.03)                  # parapeto lateral
+    for k, (x, y) in enumerate([(1.7, 8.2), (-1.8, 8.3)]): jar(x, y, 1.1) if False else cyl(x, y, 3.2 + 0.3, 0.25, 0.6, M('vasija' + str(k), '#b8643a', 0.7))
+    for k, (x, y, z) in enumerate([(3.0, 12.0, 2.0), (-3.0, 26.0, 2.2), (3.2, 22.0, 1.8), (-3.1, 9.0, 1.9), (2.9, 30.0, 2.4)]):
+        ld = bpy.data.lights.new('ven' + str(k), 'POINT'); ld.energy = 140; ld.color = (1.0, 0.62, 0.3); ld.shadow_soft_size = 0.4
+        lo = bpy.data.objects.new('ven' + str(k), ld); sc.collection.objects.link(lo); lo.location = (x, y, z)
+    ld = bpy.data.lights.new('farol', 'POINT'); ld.energy = 60; ld.color = (1.0, 0.7, 0.4); lo = bpy.data.objects.new('farol', ld); sc.collection.objects.link(lo); lo.location = (1.6, 7.6, 4.6)
+
 camd = bpy.data.cameras.new('cam'); camd.sensor_fit = 'HORIZONTAL'; camd.sensor_width = 36
 cam = bpy.data.objects.new('cam', camd); sc.collection.objects.link(cam); sc.camera = cam
 SHOTS = [  # (posición, mira a, lente, f-stop o None)
@@ -232,6 +248,7 @@ SHOTS = [  # (posición, mira a, lente, f-stop o None)
     ((-1.0, 26.0, 1.2), (0.4, 31.0, 4.6), 30, None),         # 8 genio de cerca, desde abajo
     ((-0.6, 31.0, 1.6), (-1.2, 27.0, 1.35), 34, 3.0),        # 9 el protagonista de frente
 ]
+if _os.environ.get('PUEBLO_SHOTS'): SHOTS = [tuple(tuple(v) if isinstance(v, list) else v for v in x) for x in json.loads(_os.environ['PUEBLO_SHOTS'])]
 def aim(loc, at):
     cam.location = loc; d = Vector(at) - Vector(loc); cam.rotation_euler = d.to_track_quat('-Z', 'Y').to_euler()
 hold = bpy.data.materials.new('hold'); hold.use_nodes = True; hn = hold.node_tree
@@ -245,13 +262,13 @@ for i, (loc, at, lens, fs) in enumerate(SHOTS):
     mw = cam.matrix_world.inverted()
     info.append({'inv': [list(r) for r in mw], 'lens': lens, 'sw': 36})
     if ONLY is not None and i not in ONLY: continue
-    sky2 = i in (0, 6, 8)
+    sky2 = i in (0, 6, 8) and not _os.environ.get('PUEBLO_SHOTS')
     for o in bpy.data.objects:
         if o.type == 'MESH' and o.data.materials and o.data.materials[0].name == 'duna': o.hide_render = sky2
     sc.render.film_transparent = sky2; sc.render.filepath = f'{OUT}/plate{i}.png'; RENDER()
 json.dump(info, open(f'{OUT}/cams.json', 'w'))
 # capa frontal: el carro (plano 5)
-if ONLY is None or 5 in ONLY:
+if (ONLY is None or 5 in ONLY) and not _os.environ.get('PUEBLO_SHOTS'):
     aim(*SHOTS[5][:2]); camd.lens = SHOTS[5][2]
     for o in bpy.data.objects:
         if o.type in ('MESH', 'CURVE') and o not in CART:
