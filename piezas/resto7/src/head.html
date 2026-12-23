@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>¿Y si fueras el primer humano en frotar la lámpara mágica? — Bloque 8</title>
+<style>html,body{margin:0;height:100%;background:#111;overflow:hidden}body{display:flex;align-items:center;justify-content:center}canvas{width:min(100vw,calc(100vh*16/9));height:auto;aspect-ratio:16/9;display:block}</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+"use strict";
+const FPS = 30, W = 1920, H = 1080;
+const BPM = 120, BEAT = 60 / BPM, E8 = BEAT / 2, E16 = BEAT / 4;
+const DURATION = 39.9;
+const NFRAMES = Math.round(DURATION * FPS);
+const LOOP_T = NFRAMES / FPS;
+const SAFE = { top: 40, bottom: 40, right: 40 };
+const HAND = '"Arial Rounded MT Bold", "Nunito", "Arial Black", sans-serif';
+const CX = W / 2;
