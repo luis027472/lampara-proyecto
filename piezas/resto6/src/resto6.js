@@ -97,9 +97,9 @@ const ZF = -6.05, KTU = 0.72, LAMPF = [0.45, 0.35];
 function abst(c1 = '#5a4a8a', c2 = '#2c2a55') { return (t) => { const g = ctx.createRadialGradient(960, 520, 100, 960, 540, 1150); g.addColorStop(0, c1); g.addColorStop(1, c2); ctx.fillStyle = g; ctx.fillRect(0, 0, 1920, 1080);
   ctx.save(); for (let k = 0; k < 26; k++) { const u = (t * 0.05 + k / 26) % 1; ctx.globalAlpha = 0.18 * Math.sin(u * Math.PI); ctx.fillStyle = '#d8d0f0'; ctx.beginPath(); ctx.arc((k * 271) % 1920, 1100 - u * 1200, 20 + (k % 5) * 14, 0, 7); ctx.fill(); } ctx.restore(); }; }
 // genio débil: g = 0 (dorado normal) .. 1 (gris apagado, pero con luz propia para que no se pierda)
-function weakGenie(x, y, s, o, t, g) { ctx.save(); ctx.filter = `grayscale(${0.85 * g}) brightness(${1 + 0.12 * g}) contrast(${1 - 0.1 * g})`;
+function weakGenie(x, y, s, o, t, g) { ctx.save(); ctx.filter = `brightness(${1 + 0.1 * g})`;
   if (g > 0.3) { const r = 260 * s; const gr = ctx.createRadialGradient(x, y - 260 * s, 20, x, y - 260 * s, r * 1.6); gr.addColorStop(0, 'rgba(230,230,245,0.35)'); gr.addColorStop(1, 'rgba(230,230,245,0)'); ctx.fillStyle = gr; ctx.fillRect(x - r * 2, y - 260 * s - r * 2, r * 4, r * 4); }
-  genio(x, y + Math.sin(t * 1.2) * 6 * (1 - 0.5 * g), s, o, t); ctx.restore(); }
+  genio(x, y + Math.sin(t * 1.2) * 6 * (1 - 0.5 * g), s, Object.assign({}, o, { gray: g }), t); ctx.restore(); }
 const tuPozo = (t, st) => who(19, TU, st, t, -0.65, 0.3, 1.6, KTU, ZF);
 const tuPozoM = (t, st) => who(20, TU, st, t, 0.0, 1.9, 1.6, KTU, ZF);
 function lampFloor(i, t, glow) { const P = proj(i, [LAMPF[0], LAMPF[1], ZF]); lamp3(P[0], P[1], 0.62 * P[3], t, { clean: 1, glow }); return P; }
